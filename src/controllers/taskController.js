@@ -49,7 +49,11 @@ const createTask = async (req, res) => {
     }
 
     // Check user is member of project
-    if (!existingProject.members.includes(assignedTo)) {
+    const isMember = existingProject.members.some(
+  (memberId) => memberId.toString() === assignedTo
+);
+
+if (!isMember) {
       return res.status(400).json({
         message: "User is not a project member",
       });
